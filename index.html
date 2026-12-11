@@ -11,13 +11,13 @@
 const SENT='전자기 유도 : [코일] 가까이에서 [자석]이 움직이면 코일에 [전류]가 흐르는 것';
 const WORDS=['코일','자석','전류','건전지','LED','전구','빛','소리','열'];
 const SHINT=['에나멜선을 여러 번 둥글게 감은 것을 무엇이라고 할까요?','손발전기 관 속을 오가는 은색 물체는 무엇일까요?','전기가 전선을 따라 흐르는 것을 무엇이라고 할까요?'];
-/* 손발전기 기록표 (원고 7쪽 관찰기록) : [해 본 것, LED에 불이 켜졌나요?, 빛의 밝기] — 차례 : ① 가만히 ② 천천히 ③ 빠르게 ④ 자석 빼고 빠르게 */
-const REC_HEAD=['해 본 것','LED에 불이 켜졌나요?','빛의 밝기'];
+/* 손발전기 기록표 (원고 7쪽 관찰기록) : [해 본 것, LED는 어땠나요?] — 차례 : ① 가만히 ② 천천히 ③ 빠르게 ④ 자석 빼고 빠르게 */
+const REC_HEAD=['해 본 것','LED는 어땠나요?'];
 const REC=[
- ['① 자석을 코일 속에 두고 5초 동안 가만히 들기','안 켜짐','빛 없음'],
- ['② 자석을 넣고 천천히 10번 흔들기','켜짐','어두움'],
- ['③ 자석을 넣고 빠르게 10번 흔들기','켜짐','밝음'],
- ['④ 자석을 빼고 빠르게 10번 흔들기','안 켜짐','빛 없음']
+ ['① 자석을 코일 속에 두고 5초 동안 가만히 들기','빛 없음'],
+ ['② 자석을 넣고 천천히 10번 흔들기','약하게 반짝'],
+ ['③ 자석을 넣고 빠르게 10번 흔들기','밝게 반짝'],
+ ['④ 자석을 빼고 빠르게 10번 흔들기','빛 없음']
 ];
 /* OX 퀴즈 (원고 14쪽) : [문제, 정답, 풀이] */
 const QS=[
@@ -235,7 +235,7 @@ footer span{display:inline-block;margin:0 6px}
         <button class="bbtn orange flip" id="flip">건전지 방향 바꾸기</button>
         <div class="flow">
           <span class="who">손발전기</span><span class="e mot">운동 에너지</span><span class="ar">→</span><span class="e ele">전기 에너지</span><span class="ar">→</span><span class="e lig">빛 에너지</span>
-          <span class="who">자기장 기차</span><span class="e mot">운동 에너지</span><span class="ar back">←</span><span class="e ele">전기 에너지<small>건전지</small></span><span></span><span></span>
+          <span class="who">자기장 기차</span><span class="e ele"><small>건전지에서 나온</small>전기 에너지</span><span class="ar back">→</span><span class="e mot">운동 에너지</span><span></span><span></span>
           <p>두 실험은 에너지가 바뀌는 방향이 <b>서로 반대</b>예요.</p>
         </div>
       </div>
@@ -404,7 +404,7 @@ const rig=$('#rig'), magEl=$('#mag');
 function rowIdx(){ return mag?mode:(mode===2?3:-1); }
 function drawRec(){
   const c=rowIdx();
-  $('#rec').innerHTML=REC.map((r,i)=>`<tr class="${i===c?'cur ':''}${rows[i]?'fill':''}"><td>${r[0]}</td>${rows[i]?`<td class="v">${r[1]}</td><td class="v">${r[2]}</td>`:'<td class="q">?</td><td class="q">?</td>'}</tr>`).join('');
+  $('#rec').innerHTML=REC.map((r,i)=>`<tr class="${i===c?'cur ':''}${rows[i]?'fill':''}"><td>${r[0]}</td>${rows[i]?`<td class="v">${r[1]}</td>`:'<td class="q">?</td>'}</tr>`).join('');
 }
 function drawCnt(){
   const need=mode===0?5:10, n=Math.min(need,mode===0?Math.floor(tc):Math.floor(ph-ph0));
@@ -423,10 +423,10 @@ const SAY=[
  '1초에 3번쯤 빠르기로 <b>빠르게</b> 흔들어요. LED가 어떻게 달라지는지 봐요.',
  '자석을 빼고 빈 관을 <b>빠르게</b> 흔들어요. LED와 바늘을 잘 봐요.'];
 const GOT=[
- '5초 동안 가만히 들었어요. 자석이 코일 속에 있어도 <b>멈춰 있으면</b> LED가 켜지지 않아요.',
- '천천히 10번 흔들었어요. 자석이 코일을 지날 때만 LED가 <b>어둡게</b> 반짝였어요.',
+ '5초 동안 가만히 들었어요. 자석이 코일 속에 있어도 <b>멈춰 있으면</b> LED는 <b>빛 없음</b>이에요.',
+ '천천히 10번 흔들었어요. 자석이 코일을 지날 때만 LED가 <b>약하게 반짝</b>였어요.',
  '빠르게 10번 흔들었어요. 자석이 빠르게 움직일수록 LED가 <b>더 밝게, 더 자주</b> 반짝여요.',
- '자석을 빼고 빠르게 10번 흔들었어요. 자석 없이 관만 움직이면 LED가 켜지지 않아요.'];
+ '자석을 빼고 빠르게 10번 흔들었어요. 자석 없이 관만 움직이면 LED는 <b>빛 없음</b>이에요.'];
 function setCond(){
   if(mode===0) ph=0; /* 가만히 : 관은 가운데, 자석은 코일 속에 멈춤(drawGen) */
   ph0=ph; tc=0; bMax=0; eMax=0; cDone=false;
@@ -454,9 +454,9 @@ function gframe(dt){
   drawCnt();
   if(!cDone&&(mode===0?tc>=5:ph-ph0>=10)){
     cDone=true; const c=rowIdx();
-    if(c<0){ msg('#m1','LED가 켜지지 않았어요. 기록표 ④는 자석을 빼고 <b>빠르게</b> 흔들기예요.'); tick(); return; }
+    if(c<0){ msg('#m1','LED는 빛이 없었어요. 기록표 ④는 자석을 빼고 <b>빠르게</b> 흔들기예요.'); tick(); return; }
     rows[c]=1; drawRec(); ding();
-    if(rows.every(Boolean)){ msg('#m1','기록표 완성! LED가 켜진 줄은 모두 관 속 자석이 <b>움직인</b> 줄이에요. 코일 가까이에서 자석이 움직여야 코일에 전류가 흘러요.','good'); done(1); }
+    if(rows.every(Boolean)){ msg('#m1','기록표 완성! LED가 반짝인 줄은 모두 관 속 자석이 <b>움직인</b> 줄이에요. 코일 가까이에서 자석이 움직여야 코일에 전류가 흘러요.','good'); done(1); }
     else msg('#m1',GOT[c]+' 기록표의 다른 줄도 해 봐요.','good');
   }
 }
